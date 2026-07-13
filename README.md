@@ -1,9 +1,14 @@
+> **This repository is archived.** macportsAssistant supports macOS 10.12 Sierra
+> through macOS 15 Sequoia on Intel Macs only. It is not compatible with Apple
+> Silicon or macOS 26 Tahoe and later. For current hardware, use the
+> [MacPorts official installer](https://www.macports.org/install.php) directly.
+
 # macportsAssistant
 
-**A modern, unified macOS package manager installer for MacPorts**
+**A macOS package manager installer for MacPorts (macOS 10.12–15, Intel only)**
 
-[![macOS](https://img.shields.io/badge/macOS-10.12%2B-blue)](https://www.apple.com/macos/)
-[![Version](https://img.shields.io/badge/version-3.0.0-green)](VERSION)
+[![macOS](https://img.shields.io/badge/macOS-10.12–15-blue)](https://www.apple.com/macos/)
+[![Version](https://img.shields.io/badge/version-3.0.3-green)](VERSION)
 [![License](https://img.shields.io/badge/license-GPL--3.0-blue)](COPYING)
 
 ## Quick Start
@@ -25,7 +30,7 @@ The script automatically detects your system and does the right thing:
 - 🛡️ **Safe** - Backs up your ports before upgrades
 - 🎨 **Modern** - Colorized output with clear progress indicators
 - 🔧 **Robust** - Comprehensive error handling and recovery
-- 📱 **Compatible** - Supports macOS 10.12 Sierra through macOS 15 Sequoia
+- 📱 **Compatible** - Supports macOS 10.12 Sierra through macOS 15 Sequoia (Intel only)
 
 ## System Requirements
 
@@ -94,17 +99,8 @@ macportsAssistant/
 ├── README.md                      # This file
 ├── CHANGELOG.md                   # Version history
 ├── VERSION                        # Current version info
-├── legacy/                        # Legacy scripts for compatibility
-│   ├── README.md                  # Legacy documentation
-│   ├── macports_assistant_install.sh
-│   ├── macports_assistant_upgrade.sh
-│   └── macports_updater_legacy.sh
 └── [documentation files...]
 ```
-
-## Legacy Scripts
-
-The original individual scripts are preserved in the `legacy/` directory for backward compatibility. New users should use the unified `macportsAssistant.sh` script.
 
 ## Troubleshooting
 
@@ -131,8 +127,8 @@ xcode-select --install
 
 ## Version Information
 
-- **Current Version**: 3.0.0 (Unified script) / 2.2.2 (Legacy scripts)
-- **Supported macOS**: 10.12 Sierra through 15 Sequoia
+- **Current Version**: 3.0.3
+- **Supported macOS**: 10.12 Sierra through 15 Sequoia (Intel only)
 - **MacPorts Versions**: Automatically selects latest compatible version
 
 See [CHANGELOG.md](CHANGELOG.md) for detailed version history.
