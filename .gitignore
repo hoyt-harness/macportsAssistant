@@ -63,3 +63,4 @@ Thumbs.db
 
 # Miscellaneous
 # Note: macports_updater.sh in root is the modern template
+var/

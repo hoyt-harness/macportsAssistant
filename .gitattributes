@@ -25,3 +25,5 @@
 *.gif           binary
 *.jpg           binary
 *.png           binary
+# Positronikal hooks standards — force LF for extensionless hook scripts
+/hooks/* text eol=lf
