@@ -101,7 +101,9 @@ get_macports_info() {
 
 # Check installation status
 is_macports_installed() { command -v port >/dev/null 2>&1; }
-is_assistant_installation() { [[ -d "/Users/$(logname 2>/dev/null || echo "$SUDO_USER")/bin/MacPorts" ]]; }
+is_assistant_installation() {
+    [[ -d "/Users/$(logname 2>/dev/null || echo "$SUDO_USER")/bin/MacPorts" ]]
+}
 
 # Determine mode
 determine_mode() {
@@ -117,7 +119,8 @@ determine_mode() {
 # Setup Xcode tools
 setup_xcode_tools() {
     log_step "Setting up Xcode Command Line Tools..."
-    [[ -d /Library/Developer/CommandLineTools ]] && rm -rf /Library/Developer/CommandLineTools
+    [[ -d /Library/Developer/CommandLineTools ]] \
+        && rm -rf /Library/Developer/CommandLineTools
     xcode-select --install
     read -rp "Press Enter after Xcode CLI tools installation completes..."
     if [[ -d /Applications/Xcode.app ]]; then
@@ -132,7 +135,8 @@ download_macports() {
     local temp_pkg="/tmp/$package"
 
     log_step "Downloading: $package"
-    curl --fail --location --progress-bar --output "$temp_pkg" "$url" || return 1
+    curl --fail --location --progress-bar --output "$temp_pkg" "$url" \
+        || return 1
     echo "$temp_pkg"
 }
 
@@ -214,7 +218,8 @@ main_upgrade() {
 
     # Backup existing ports
     port -qv installed > myports.txt 2>/dev/null || touch myports.txt
-    port echo requested | cut -d ' ' -f 1 | uniq > requested.txt 2>/dev/null || touch requested.txt
+    port echo requested | cut -d ' ' -f 1 | uniq \
+        > requested.txt 2>/dev/null || touch requested.txt
 
     setup_xcode_tools
 
@@ -328,7 +333,9 @@ main() {
             main_upgrade "$os_version"
             ;;
         external)
-            log_error "MacPorts installed externally - this script only manages its own installations"
+            log_error \
+                "MacPorts installed externally -" \
+                "this script only manages its own installations"
             log_info "Use --force to reinstall or --update-only to just update"
             exit 1
             ;;
