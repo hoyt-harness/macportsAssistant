@@ -119,8 +119,10 @@ setup_xcode_tools() {
     log_step "Setting up Xcode Command Line Tools..."
     [[ -d /Library/Developer/CommandLineTools ]] && rm -rf /Library/Developer/CommandLineTools
     xcode-select --install
-    read -p "Press Enter after Xcode CLI tools installation completes..."
-    [[ -d /Applications/Xcode.app ]] && xcodebuild -license accept 2>/dev/null || true
+    read -rp "Press Enter after Xcode CLI tools installation completes..."
+    if [[ -d /Applications/Xcode.app ]]; then
+        xcodebuild -license accept 2>/dev/null || true
+    fi
 }
 
 # Download package
